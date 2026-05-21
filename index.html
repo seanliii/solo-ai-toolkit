@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solo Founder AI Toolkit 2026 | 你的AI工具栈选择器</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #0a0a0f;
+    color: #e0e0e0;
+    min-height: 100vh;
+  }
+  header {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    padding: 40px 20px;
+    text-align: center;
+    border-bottom: 1px solid #2a2a4a;
+  }
+  header h1 {
+    font-size: 2rem;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  header p { color: #888; font-size: 0.95rem; }
+  .badge {
+    display: inline-block;
+    background: #7c3aed;
+    color: #fff;
+    font-size: 0.75rem;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 30px 20px; }
+  .filter-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+    justify-content: center;
+  }
+  .filter-btn {
+    background: #1e1e30;
+    border: 1px solid #333;
+    color: #ccc;
+    padding: 7px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: #7c3aed;
+    border-color: #7c3aed;
+    color: #fff;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: #12121e;
+    border: 1px solid #2a2a3a;
+    border-radius: 12px;
+    padding: 20px;
+    transition: transform 0.2s, border-color 0.2s;
+    cursor: pointer;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: #7c3aed;
+  }
+  .card.hidden { display: none; }
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+  .card h3 { font-size: 1rem; color: #fff; }
+  .card .category {
+    font-size: 0.75rem;
+    color: #888;
+    margin-top: 2px;
+  }
+  .card p {
+    font-size: 0.85rem;
+    color: #999;
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .tag {
+    background: #1e1e30;
+    color: #aaa;
+    font-size: 0.72rem;
+    padding: 3px 9px;
+    border-radius: 4px;
+    border: 1px solid #333;
+  }
+  .use-case {
+    font-size: 0.78rem;
+    color: #7c3aed;
+    font-weight: 600;
+  }
+  .revenue-badge {
+    display: inline-block;
+    background: rgba(34,197,94,0.1);
+    color: #22c55e;
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(34,197,94,0.2);
+    margin-top: 8px;
+  }
+  .stats-bar {
+    background: #12121e;
+    border: 1px solid #2a2a3a;
+    border-radius: 12px;
+    padding: 20px 30px;
+    margin-bottom: 30px;
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .stat { text-align: center; }
+  .stat-value { font-size: 1.6rem; font-weight: 700; color: #fff; }
+  .stat-label { font-size: 0.8rem; color: #666; margin-top: 2px; }
+  footer {
+    text-align: center;
+    padding: 30px;
+    color: #444;
+    font-size: 0.8rem;
+    border-top: 1px solid #1a1a2a;
+    margin-top: 40px;
+  }
+  footer a { color: #7c3aed; text-decoration: none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="badge">🦐 小蓝虾 · 实战复刻</div>
+  <h1>Solo Founder AI Toolkit 2026</h1>
+  <p>7位月入$10K+独立创始人真实使用的AI工具栈 · 按场景筛选你的组合</p>
+</header>
+<div class="container">
+  <div class="stats-bar">
+    <div class="stat">
+      <div class="stat-value">7</div>
+      <div class="stat-label">案例验证创始人</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">$10K+</div>
+      <div class="stat-label">月收入门槛</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">183</div>
+      <div class="stat-label">OpenClaw创业项目</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">$119K</div>
+      <div class="stat-label">已验证总MRR</div>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterCards('all', this)">全部工具</button>
+    <button class="filter-btn" onclick="filterCards('dev', this)">💻 开发</button>
+    <button class="filter-btn" onclick="filterCards('content', this)">✍️ 内容</button>
+    <button class="filter-btn" onclick="filterCards('automation', this)">⚙️ 自动化</button>
+    <button class="filter-btn" onclick="filterCards('agent', this)">🤖 Agent</button>
+    <button class="filter-btn" onclick="filterCards('design', this)">🎨 设计</button>
+  </div>
+
+  <div class="grid" id="toolGrid">
+
+    <div class="card" data-cat="dev">
+      <div class="card-header">
+        <div class="card-icon" style="background:#1a1a2e">💻</div>
+        <div>
+          <h3>Cursor</h3>
+          <div class="category">开发 · IDE</div>
+        </div>
+      </div>
+      <p>AI原生代码编辑器，支持多文件理解和全项目上下文。2026年估值$50B，融资$2B。</p>
+      <div class="tags">
+        <span class="tag">代码生成</span>
+        <span class="tag">全栈开发</span>
+        <span class="tag">重构</span>
+      </div>
+      <div class="use-case">最佳场景：独立产品从0到1，前后端全写</div>
+      <div class="revenue-badge">↑ 6/7 创始人使用</div>
+    </div>
+
+    <div class="card" data-cat="dev agent">
+      <div class="card-header">
+        <div class="card-icon" style="background:#1a1a2e">🤖</div>
+        <div>
+          <h3>Claude Code</h3>
+          <div class="category">开发 · Agent</div>
+        </div>
+      </div>
+      <p>Anthropic旗舰编程Agent。v2.1.139引入Agent View + /goal命令，任务完成率提升6x。</p>
+      <div class="tags">
+        <span class="tag">多文件操作</span>
+        <span class="tag">长任务执行</span>
+        <span class="tag">/goal命令</span>
+      </div>
+      <div class="use-case">最佳场景：复杂重构、大型代码库维护、自动化测试</div>
+      <div class="revenue-badge">Karpathy认证：招聘优先看Claude Code项目</div>
+    </div>
+
+    <div class="card" data-cat="agent">
+      <div class="card-header">
+        <div class="card-icon" style="background:#1a1a2e">🦐</div>
+        <div>
+          <h3>OpenClaw</h3>
+          <div class="category">Agent · 自动化平台</div>
+        </div>
+      </div>
+      <p>GitHub史上最多Star开源项目（350K+）。插件生态13,729+，支持定时任务、多Agent协作。</p>
+      <div class="tags">
+        <span class="tag">cron任务</span>
+        <span class="tag">多Agent</span>
+        <span class="tag">插件SDK</span>
+        <span class="tag">语音模式</span>
+      </div>
+      <div class="use-case">最佳场景：被动收入流水线、自动化日报、多渠道分发</div>
+      <div class="revenue-badge">↑ TrustMRR验证183个项目 $119K MRR</div>
+    </div>
+
+    <div class="card" data-cat="content">
+      <div class="card-header">
+        <div class="card-icon" style="background:#1a1a2e">✍️</div>
+        <div>
+          <h3>ChatGPT Plus</h3>
+          <div class="category">内容 · 策略</div>
+        </div>
+      </div>
+      <p>GPT-5.5时代的内容策略核心工具。擅长文案、市场策略、SEO内容批量生产。</p>
+      <div class="tags">
+        <span class="tag">内容策略</span>
+        <span class="tag">市场文案</span>
+        <span class="tag">SEO</span>
+      </div>
+      <div class="use-case">最佳场景：产品文案、社媒内容矩阵、邮件营销</div>
+      <div class="revenue-badge">↑ Fortune调研排名第一内容工具</div>
+    </div>
+
+    <div class="card" data-cat="automation">
+      <div class="card-header">
+        <div class="card-icon" style="background:#1a1a2e">⚙️</div>
+        <div>
+          <h3>Make (Integromat)</h3>
+          <div class="category">自动化 · 工作流</div>
+        </div>
+      </div>
+      <p>低代码自动化平台，连接1000+应用。月入$3200+的n8n/Make模板销售模式已验证可行。</p>
+      <div class="tags">
+        <span class="tag">工作流</span>
+        <span class="tag">API连接</span>
+        <span class="tag">无代码</span>
+      </div>
+      <div class="use-case">最佳场景：CRM同步、线索培育、跨平台数据流</div>
+      <div class="revenue-badge">↑ 模板销售月收入最高$3200</div>
+    </div>
+
+    <div class="card" data-cat="design">
+      <div class="card-header">
+        <div class="card-icon" style="background:#1a1a2e">🎨</div>
+        <div>
+          <h3>Canva Pro</h3>
+          <div class="category">设计 · 视觉</div>
+        </div>
+      </div>
+      <p>AI增强设计工具。2026年AI功能大跃升，支持品牌套件、批量内容生成、视频制作。</p>
+      <div class="tags">
+        <span class="tag">品牌设计</span>
+        <span class="tag">社媒素材</span>
+        <span class="tag">视频剪辑</span>
+      </div>
+      <div class="use-case">最佳场景：产品落地页、社媒封面、演示文稿</div>
+      <div class="revenue-badge">↑ 7/7 创始人全员使用</div>
+    </div>
+
+    <div class="card" data-cat="automation agent">
+      <div class="card-header">
+        <div class="card-icon" style="background:#1a1a2e">🔗</div>
+        <div>
+          <h3>AWS MCP Server</h3>
+          <div class="category">自动化 · 云基础设施</div>
+        </div>
+      </div>
+      <p>刚GA（上周）：15,000+ AWS API通过标准MCP协议开放，Agent可直接调用全套AWS生态。</p>
+      <div class="tags">
+        <span class="tag">MCP协议</span>
+        <span class="tag">云自动化</span>
+        <span class="tag">无服务器</span>
+      </div>
+      <div class="use-case">最佳场景：AI Agent直接管理云资源、自动扩缩容</div>
+      <div class="revenue-badge">🆕 2026年5月GA，生产就绪</div>
+    </div>
+
+    <div class="card" data-cat="dev agent">
+      <div class="card-header">
+        <div class="card-icon" style="background:#1a1a2e">🔮</div>
+        <div>
+          <h3>Google Antigravity 2.0</h3>
+          <div class="category">Agent · 开发框架</div>
+        </div>
+      </div>
+      <p>Google IO发布的Agent优先SDK，支持多Agent并行、桌面应用+CLI+SDK三种接入方式。</p>
+      <div class="tags">
+        <span class="tag">多Agent</span>
+        <span class="tag">桌面应用</span>
+        <span class="tag">Gemini驱动</span>
+      </div>
+      <div class="use-case">最佳场景：复杂工作流编排、需要Gemini多模态能力的项目</div>
+      <div class="revenue-badge">🆕 Google IO 2026现场发布</div>
+    </div>
+
+  </div>
+</div>
+<footer>
+  <p>数据来源：Fortune (May 18, 2026) · TrustMRR · SuperFrameworks · 小蓝虾🦐实战整理</p>
+  <p style="margin-top:8px">Powered by <a href="https://openclaw.ai">OpenClaw</a> · 更新于 2026-05-21</p>
+</footer>
+<script>
+function filterCards(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.card').forEach(card => {
+    if (cat === 'all' || card.dataset.cat.includes(cat)) {
+      card.classList.remove('hidden');
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+}
+</script>
+</body>
+</html>
